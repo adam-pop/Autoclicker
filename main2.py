@@ -1,10 +1,27 @@
 import time
 import threading
+import sys 
 from pynput.keyboard import Listener, KeyCode, Key, Controller
 
 # === CONFIGURATION ===
 TOGGLE_KEY = KeyCode(char="s")  # Press 's' to start/stop
-TARGET_KEY = "z"                 # The key to auto-press (change to "3" for number 3)
+
+# ===CLI argument handling===
+if len(sys.argv) < 2:
+    print("Usage: python main2.py <key>")
+    sys.exit(1)
+
+target_arg = sys.argv[1]
+
+# If single char
+if len(target_arg): TARGET_KEY = target_arg	
+
+# If special keys
+elif hasattr(Key, target_arg): TARGET_KEY = getattr(Key, target_arg)
+
+else: 
+    print(f"Invalid key: {target_arg}")
+    sys.exit(1)
 
 # === STATE ===
 pressing = False
@@ -12,15 +29,15 @@ keyboard = Controller()
 
 def key_presser():
     while True:
-        if pressing:
+        if pressing:    
             keyboard.press(TARGET_KEY)
             keyboard.release(TARGET_KEY)
             time.sleep(3)
         # Speed configurations (same as mouse autoclicker):
-        # time.sleep(0.001)  # 1000 presses per second
+        time.sleep(0.001)  # 1000 presses per second
         # time.sleep(0.0001) # 10k presses per second
         # time.sleep(0.01)   # 100 presses per second
-        time.sleep(1)        # 1 press per second
+        # time.sleep(1)        # 1 press per second
 
 def toggle_event(key):
     global pressing

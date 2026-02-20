@@ -12,9 +12,9 @@ def clicker():
         if clicking:
             mouse.click(Button.left, 1)
         # time.sleep(0.001) # clicks for 1000 per second
-        time.sleep(0.0001) # clicks for 10k per second
+        # time.sleep(0.0001) # clicks for 10k per second
         # time.sleep(0.01) # clicks for 100 clicks per second
-        # time.sleep(1) # clicks for 1 clicks per second
+        time.sleep(1) # clicks for 1 clicks per second
 
 def toggle_event(key):
     global clicking
